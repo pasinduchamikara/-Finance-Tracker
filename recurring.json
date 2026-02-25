@@ -1,0 +1,21 @@
+{
+    "chamikara": [
+        {
+            "category": "Insurance ",
+            "amount": 8000.0,
+            "type": "Expense",
+            "last_added": "2026-02",
+            "last_date": "2026-02-23",
+            "last_applied": "2026-02-23",
+            "frequency_days": 30
+        },
+        {
+            "type": "Income",
+            "category": "water bill",
+            "amount": 3000.0,
+            "description": "",
+            "frequency_days": 30,
+            "last_applied": "2026-02-24"
+        }
+    ]
+}

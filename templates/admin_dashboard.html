@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {font-family: Arial; margin:0; background:#f8f9fc;}
+        .container {width:90%; margin:40px auto;}
+        h2,h3 {color:#333;}
+        table {width:100%; border-collapse:collapse; margin-top:20px;}
+        th,td {padding:10px; border-bottom:1px solid #ddd; text-align:center;}
+        th {background:#4e73df; color:white;}
+        button {
+            padding:8px 12px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            background:#1cc88a;
+            color:white;
+        }
+        button:hover {background:#17a673;}
+        .logout-btn {background:#e74c3c;}
+        .logout-btn:hover {background:#c0392b;}
+        .pdf-btn {background:#4e73df;}
+        .pdf-btn:hover {background:#2e59d9;}
+        .top-bar {display:flex; justify-content:space-between; align-items:center; padding:15px 40px; background:#4e73df; color:white;}
+        .top-bar a {text-decoration:none;}
+    </style>
+</head>
+<body>
+
+<!-- Top Navbar -->
+<div class="top-bar">
+    <div style="font-size:18px; font-weight:bold;">🛡️ Admin Dashboard</div>
+    <div>
+        <a href="/"><button>🏠 Home</button></a>
+        <a href="/logout"><button class="logout-btn">Logout</button></a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Registered Users</h2>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Password</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user }}</td>
+            <td>
+                {% if user=="admin" %}
+                    admin1234
+                {% else %}
+                    {% for row in csv_rows %}
+                        {% if row[0]==user %}
+                            {{ row[1] }}
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/admin_export_pdf"><button class="pdf-btn">Export All Users PDF</button></a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction History</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #4e73df;
+            text-align: center;
+        }
+
+        form label {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        form input[type="date"], form input[type="text"], form select {
+            padding: 5px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        form button {
+            padding: 6px 12px;
+            background-color: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #2e59d9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4e73df;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        .income {
+            color: green;
+            font-weight: bold;
+        }
+
+        .expense {
+            color: red;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+            color: #4e73df;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Transaction History</h2>
+
+    <form method="GET" style="margin-bottom:20px;">
+        <label>From:</label>
+        <input type="date" name="from_date" value="{{ from_date }}">
+        <label>To:</label>
+        <input type="date" name="to_date" value="{{ to_date }}">
+        <label>Category:</label>
+        <input type="text" name="category" placeholder="e.g. Food, Rent" value="{{ category|default('') }}">
+        <button type="submit">Filter</button>
+        <a href="/history"><button type="button">Reset</button></a>
+    </form>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount (LKR)</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for t in transactions %}
+        {% set index = loop.index0 %}
+        <tr>
+            <td>{{ t.Date }}</td>
+            <td>{{ t.Type }}</td>
+            <td>{{ t.Category }}</td>
+            <td class="{{ 'income' if t.Amount|float > 0 else 'expense' }}">
+                {{ t.Amount }}
+            </td>
+            <td>{{ t.Description }}</td>
+            <td>
+                <a href="/edit/{{ index }}">Edit</a> |
+                <a href="/delete/{{ index }}" onclick="return confirm('Are you sure you want to delete this transaction?');">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

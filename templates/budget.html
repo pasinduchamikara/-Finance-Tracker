@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Budget</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; }
+        .container { width: 400px; margin: 50px auto; background: white; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 8px; }
+        h2 { color: #4e73df; text-align: center; }
+        label { font-weight: bold; }
+        input { width: 100%; padding: 6px; margin-bottom: 10px; }
+        button { padding: 8px 12px; background-color: #4e73df; color: white; border: none; border-radius: 4px; cursor: pointer; width: 100%; }
+        button:hover { background-color: #2e59d9; }
+        a { display: block; text-align: center; margin-top: 10px; color: #4e73df; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Monthly Budget</h2>
+    <form method="POST">
+        {% for category, amount in budgets.items() %}
+        <label>{{ category }} (LKR):</label>
+        <input type="number" step="100" name="{{ category }}" value="{{ amount }}" required>
+        {% endfor %}
+        <button type="submit">Save Budgets</button>
+    </form>
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>
